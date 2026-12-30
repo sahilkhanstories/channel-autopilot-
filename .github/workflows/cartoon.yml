@@ -1,0 +1,29 @@
+name: cartoon-video
+on:
+  workflow_dispatch:
+    inputs:
+      file_id:
+        required: true
+      story:
+        required: true
+permissions:
+  contents: write
+jobs:
+  cartoon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+          pip install pillow
+      - name: Make cartoon video
+        run: python cartoon.py "${{ github.event.inputs.file_id }}" "${{ github.event.inputs.story }}"
+      - name: Save video
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@example.com"
+          git add output/cartoon-*.mp4
+          git commit -m "cartoon video"
+          git push
