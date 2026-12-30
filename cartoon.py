@@ -74,9 +74,13 @@ def wrap(d, text, maxw):
             cur = w
     if cur:
         lines.append(cur)
-    return lines def tree(d, x, base, h, sway, trunk, leaf):d.rectangle([x - 8, base - h, x + 8, base], fill=trunk)
-    d.ellipse([x - 55 + sway, base - h - 80, x + 55 + sway, base - h + 40], fill=leaf)
 
+    return lines
+
+
+def tree(d, x, base, h, sway, trunk, leaf):
+    d.rectangle([x - 8, base - h, x + 8, base], fill=trunk)
+    d.ellipse([x - 55 + sway, base - h - 80, x + 55 + sway, base - h + 40], fill=leaf)
 SKY = {"night": (10, 12, 40), "house": (25, 15, 35), "fog": (40, 45, 55),
        "scare": (60, 5, 10), "village": (110, 180, 235), "palace": (240, 150, 110),
        "forest": (25, 60, 45), "river": (100, 160, 210)}
