@@ -1,4 +1,5 @@
-from fx import effects import sys, math, random, re, subprocess, glob
+from fx import effects 
+import sys, math, random, re, subprocess, glob
 from PIL import Image, ImageDraw, ImageFont
 
 fid, story = sys.argv[1], sys.argv[2]
