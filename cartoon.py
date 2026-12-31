@@ -1,4 +1,4 @@
-import sys, math, random, re, subprocess, glob
+from fx import effects import sys, math, random, re, subprocess, glob
 from PIL import Image, ImageDraw, ImageFont
 
 fid, story = sys.argv[1], sys.argv[2]
@@ -185,7 +185,7 @@ def frame(k, t, text):
             d.text((x + ox, y + oy), ln, font=F, fill=(0, 0, 0))
         d.text((x, y), ln, font=F, fill=(255, 230, 60))
         y += 52
-    return img
+    return effects
 
 p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                       "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
