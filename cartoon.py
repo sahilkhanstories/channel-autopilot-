@@ -186,7 +186,7 @@ def frame(k, t, text):
             d.text((x + ox, y + oy), ln, font=F, fill=(0, 0, 0))
         d.text((x, y), ln, font=F, fill=(255, 230, 60))
         y += 52
-    return effects
+    return effects(img)
 
 p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                       "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
